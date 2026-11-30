@@ -127,9 +127,9 @@ class Project(models.Model):
         help_text="Separate technologies with commas. Example: HTML, CSS, JavaScript, Django"
     )
 
-    live_link = models.URLField(blank=True, help_text="Paste the live website/project URL here.")
+        live_link = models.URLField(blank=True, help_text="Paste the live website/frontend URL here.")
+    backend_link = models.URLField(blank=True, help_text="Paste the backend / API / admin URL here (optional).")
     github_link = models.URLField(blank=True, help_text="Paste the GitHub repository URL here.")
-
     is_latest = models.BooleanField(
         default=False,
         help_text="Turn this on to show the project on the home page. If none are selected, the newest projects are shown."
