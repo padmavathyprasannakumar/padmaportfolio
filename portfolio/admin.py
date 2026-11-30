@@ -185,11 +185,12 @@ class ProjectAdmin(admin.ModelAdmin):
                 'screenshot_preview',
             )
         }),
-        ('Technology and Links', {
-            'description': 'Add screenshot, live project link, and GitHub link here. They will automatically show as buttons on the website.',
+                ('Technology and Links', {
+            'description': 'Add live (frontend) link, backend link, and GitHub link here. They will automatically show as buttons on the website.',
             'fields': (
                 'technology',
                 'live_link',
+                'backend_link',
                 'github_link',
             )
         }),
