@@ -152,9 +152,9 @@ class Project(models.Model):
             return parts
         return [item.strip() for item in self.technology.split() if item.strip()]
 
-    @property
+        @property
     def has_external_links(self):
-        return bool(self.live_link or self.github_link)
+        return bool(self.live_link or self.backend_link or self.github_link)
 
 
 class HomeProjectSection(models.Model):
