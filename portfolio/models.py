@@ -127,7 +127,7 @@ class Project(models.Model):
         help_text="Separate technologies with commas. Example: HTML, CSS, JavaScript, Django"
     )
 
-        live_link = models.URLField(blank=True, help_text="Paste the live website/frontend URL here.")
+    live_link = models.URLField(blank=True, help_text="Paste the live website/frontend URL here.")
     backend_link = models.URLField(blank=True, help_text="Paste the backend / API / admin URL here (optional).")
     github_link = models.URLField(blank=True, help_text="Paste the GitHub repository URL here.")
     is_latest = models.BooleanField(
@@ -152,7 +152,7 @@ class Project(models.Model):
             return parts
         return [item.strip() for item in self.technology.split() if item.strip()]
 
-        @property
+    @property
     def has_external_links(self):
         return bool(self.live_link or self.backend_link or self.github_link)
 
