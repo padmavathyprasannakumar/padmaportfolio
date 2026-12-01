@@ -185,7 +185,7 @@ class ProjectAdmin(admin.ModelAdmin):
                 'screenshot_preview',
             )
         }),
-                ('Technology and Links', {
+        ('Technology and Links', {
             'description': 'Add live (frontend) link, backend link, and GitHub link here. They will automatically show as buttons on the website.',
             'fields': (
                 'technology',
@@ -215,7 +215,7 @@ class ProjectAdmin(admin.ModelAdmin):
     @admin.display(description='Links')
     def project_links(self, obj):
         links = []
-                if obj.live_link:
+        if obj.live_link:
             links.append(format_html('<a href="{}" target="_blank">Live</a>', obj.live_link))
         if obj.backend_link:
             links.append(format_html('<a href="{}" target="_blank">Backend</a>', obj.backend_link))
