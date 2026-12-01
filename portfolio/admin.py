@@ -215,8 +215,10 @@ class ProjectAdmin(admin.ModelAdmin):
     @admin.display(description='Links')
     def project_links(self, obj):
         links = []
-        if obj.live_link:
+                if obj.live_link:
             links.append(format_html('<a href="{}" target="_blank">Live</a>', obj.live_link))
+        if obj.backend_link:
+            links.append(format_html('<a href="{}" target="_blank">Backend</a>', obj.backend_link))
         if obj.github_link:
             links.append(format_html('<a href="{}" target="_blank">GitHub</a>', obj.github_link))
         if not links:
