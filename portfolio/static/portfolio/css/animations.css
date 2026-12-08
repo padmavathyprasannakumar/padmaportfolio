@@ -1,0 +1,418 @@
+/* =========================================================
+   PadmaFolio – animations & interactive effects
+   ========================================================= */
+
+/* ---------- 1. Scroll progress bar ---------- */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    width: 100%;
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    background: linear-gradient(90deg, var(--accent), #22d3ee, var(--accent-2));
+    z-index: 9999;
+    pointer-events: none;
+}
+
+/* ---------- 2. Navbar slides in, links get an animated underline ---------- */
+.anim-ready .navbar {
+    animation: navDrop .7s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.navbar.is-scrolled {
+    box-shadow: 0 10px 30px rgba(40, 16, 78, .18);
+}
+
+.nav-links a {
+    position: relative;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -4px;
+    width: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    transition: width .3s ease, left .3s ease;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    left: 0;
+    width: 100%;
+}
+
+/* ---------- 3. Scroll reveal ---------- */
+.anim-ready .reveal {
+    opacity: 0;
+    translate: 0 40px;
+    transition:
+        opacity .8s cubic-bezier(.2, .8, .2, 1),
+        translate .8s cubic-bezier(.2, .8, .2, 1);
+    transition-delay: var(--reveal-delay, 0s);
+}
+
+.anim-ready .reveal.reveal-left  { translate: -50px 0; }
+.anim-ready .reveal.reveal-right { translate: 50px 0; }
+.anim-ready .reveal.reveal-zoom  { translate: 0 0; scale: .9; transition-property: opacity, scale; }
+
+.anim-ready .reveal.is-visible {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+}
+
+.anim-ready .project-card {
+    animation: none;
+}
+
+/* ---------- 4. Hero entrance ---------- */
+.anim-ready .hero-text > * {
+    opacity: 0;
+    animation: heroIn .9s cubic-bezier(.2, .8, .2, 1) forwards;
+}
+
+.anim-ready .hero-text > *:nth-child(1) { animation-delay: .15s; }
+.anim-ready .hero-text > *:nth-child(2) { animation-delay: .30s; }
+.anim-ready .hero-text > *:nth-child(3) { animation-delay: .45s; }
+.anim-ready .hero-text > *:nth-child(4) { animation-delay: .60s; }
+.anim-ready .hero-text > *:nth-child(5) { animation-delay: .75s; }
+
+.hero-text h1,
+.anim-ready .hero-text h1 {
+    background: linear-gradient(90deg, var(--primary), var(--primary-2), var(--accent), var(--primary));
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: heroIn .9s cubic-bezier(.2, .8, .2, 1) .3s forwards, gradientMove 8s linear 1.2s infinite;
+}
+
+.typing-caret::after {
+    content: "|";
+    margin-left: 3px;
+    color: var(--accent);
+    font-weight: 400;
+    animation: caretBlink .8s steps(1) infinite;
+}
+
+.hero-image img {
+    animation: floatPhoto 6s ease-in-out infinite;
+}
+
+.hero-image::before {
+    content: "";
+    position: absolute;
+    inset: -14px;
+    border-radius: 42px;
+    padding: 3px;
+    background: conic-gradient(from var(--ring-angle, 0deg), var(--accent), transparent 30%, var(--accent-2), transparent 70%, var(--accent));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: ringSpin 6s linear infinite;
+    pointer-events: none;
+}
+
+@property --ring-angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+.hero-shape {
+    animation: blobDrift 12s ease-in-out infinite alternate;
+}
+
+.shape-two {
+    animation-duration: 15s;
+    animation-direction: alternate-reverse;
+}
+
+.hero-social-btn {
+    transition: transform .3s cubic-bezier(.3, 1.6, .5, 1), box-shadow .3s ease;
+}
+
+.hero-social-btn:hover {
+    transform: translateY(-4px) rotate(-8deg) scale(1.12);
+}
+
+/* ---------- 5. Headings: shimmering gradient ---------- */
+.projects-heading h1,
+.section-heading h2 {
+    background: linear-gradient(90deg, var(--primary) 0%, var(--primary-2) 35%, var(--accent) 50%, var(--primary-2) 65%, var(--primary) 100%);
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientMove 7s linear infinite;
+}
+
+.section-kicker {
+    animation: kickerPulse 3s ease-in-out infinite;
+}
+
+/* ---------- 6. Project cards: 3D tilt, glare, border glow ---------- */
+.project-card {
+    position: relative;
+    transform-style: preserve-3d;
+    will-change: transform;
+    transition: transform .25s ease, box-shadow .4s ease;
+}
+
+.project-card.is-tilting {
+    transition: transform .08s linear, box-shadow .4s ease;
+}
+
+.project-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 1;
+    background: radial-gradient(circle at var(--glare-x, 50%) var(--glare-y, 50%), rgba(255, 255, 255, .35), transparent 45%);
+    transition: opacity .3s ease;
+}
+
+.project-card:hover::after {
+    opacity: 1;
+}
+
+.project-card:hover {
+    box-shadow: 0 30px 70px rgba(40, 16, 78, .22);
+}
+
+.project-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 2px;
+    background: linear-gradient(135deg, var(--accent), var(--primary-2), var(--accent-2));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0;
+    transition: opacity .4s ease;
+}
+
+.project-card:hover::before {
+    opacity: 1;
+}
+
+.project-card img {
+    transition: transform .7s cubic-bezier(.2, .8, .2, 1), filter .5s ease;
+}
+
+.project-card:hover img {
+    transform: scale(1.1) rotate(.6deg);
+    filter: saturate(1.15);
+}
+
+.tech-list span {
+    display: inline-block;
+    transition: transform .3s cubic-bezier(.3, 1.6, .5, 1), background .3s ease, color .3s ease;
+}
+
+.project-card:hover .tech-list span {
+    animation: badgePop .5s cubic-bezier(.3, 1.6, .5, 1) both;
+}
+
+.project-card:hover .tech-list span:nth-child(2) { animation-delay: .05s; }
+.project-card:hover .tech-list span:nth-child(3) { animation-delay: .10s; }
+.project-card:hover .tech-list span:nth-child(4) { animation-delay: .15s; }
+.project-card:hover .tech-list span:nth-child(5) { animation-delay: .20s; }
+.project-card:hover .tech-list span:nth-child(6) { animation-delay: .25s; }
+
+.tech-list span:hover,
+.tag:hover {
+    transform: translateY(-3px) scale(1.08);
+}
+
+/* ---------- 7. Buttons: light sweep + click ripple ---------- */
+.main-btn,
+.outline-btn {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.main-btn::before,
+.outline-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(110deg, transparent, rgba(255, 255, 255, .55), transparent);
+    transform: skewX(-20deg);
+    z-index: -1;
+    transition: left .6s ease;
+}
+
+.main-btn:hover::before,
+.outline-btn:hover::before {
+    left: 140%;
+}
+
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    transform: scale(0);
+    background: rgba(255, 255, 255, .55);
+    animation: rippleOut .6s ease-out forwards;
+    pointer-events: none;
+}
+
+.outline-btn .ripple {
+    background: rgba(20, 184, 166, .35);
+}
+
+.js-live-link.is-waking {
+    pointer-events: none;
+}
+
+.js-live-link.is-waking::after {
+    content: "";
+    width: 12px;
+    height: 12px;
+    margin-left: 6px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spin .7s linear infinite;
+}
+
+/* ---------- 8. About / contact cards ---------- */
+.skill-card,
+.about-content-card,
+.timeline-card,
+.info-box,
+.contact-form-box {
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.skill-card:hover,
+.about-content-card:hover,
+.timeline-card:hover,
+.info-box:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 26px 60px rgba(40, 16, 78, .16);
+}
+
+/* ---------- 9. Back-to-top button ---------- */
+.back-to-top {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    color: #fff;
+    font-size: 22px;
+    background: linear-gradient(135deg, var(--accent), var(--primary-2));
+    box-shadow: 0 14px 30px rgba(40, 16, 78, .28);
+    opacity: 0;
+    transform: translateY(20px) scale(.8);
+    pointer-events: none;
+    transition: opacity .35s ease, transform .35s cubic-bezier(.3, 1.6, .5, 1);
+    z-index: 999;
+}
+
+.back-to-top.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+}
+
+.back-to-top:hover {
+    transform: translateY(-4px) scale(1.08);
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes navDrop {
+    from { transform: translateY(-100%); opacity: 0; }
+    to   { transform: translateY(0);     opacity: 1; }
+}
+
+@keyframes heroIn {
+    from { opacity: 0; transform: translateY(30px); filter: blur(6px); }
+    to   { opacity: 1; transform: translateY(0);    filter: blur(0); }
+}
+
+@keyframes gradientMove {
+    from { background-position: 0% 50%; }
+    to   { background-position: 250% 50%; }
+}
+
+@keyframes caretBlink {
+    50% { opacity: 0; }
+}
+
+@keyframes floatPhoto {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-14px); }
+}
+
+@keyframes ringSpin {
+    to { --ring-angle: 360deg; }
+}
+
+@keyframes blobDrift {
+    from { transform: translate(0, 0) scale(1); }
+    to   { transform: translate(40px, -30px) scale(1.15); }
+}
+
+@keyframes kickerPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(20, 184, 166, .25); }
+    50%      { box-shadow: 0 0 0 8px rgba(20, 184, 166, 0); }
+}
+
+@keyframes badgePop {
+    0%   { transform: scale(1); }
+    40%  { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
+
+@keyframes rippleOut {
+    to { transform: scale(4); opacity: 0; }
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ---------- Respect "reduce motion" settings ---------- */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+
+    .anim-ready .reveal,
+    .anim-ready .hero-text > * {
+        opacity: 1 !important;
+        translate: 0 0 !important;
+        scale: 1 !important;
+    }
+}
+
+/* Touch screens: no tilt */
+@media (hover: none) {
+    .project-card { transform: none !important; }
+}
