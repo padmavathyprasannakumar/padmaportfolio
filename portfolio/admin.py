@@ -218,13 +218,23 @@ class ProjectAdmin(admin.ModelAdmin):
                 'screenshot_preview',
             )
         }),
-        ('Technology and Links', {
-            'description': 'Add live (frontend) link, backend link, and GitHub link here. They will automatically show as buttons on the website.',
+                ('Project Links', {
+            'description': (
+                'Paste the full links here (copy from Render / GitHub and press Ctrl+V). '
+                'Frontend link = the website people open. Backend link = your Render API '
+                '(it is woken up automatically when someone clicks Live Demo). '
+                'Leave a box empty to hide that button. '
+                'Tip: you can also fill these for all projects at once from the Projects list page.'
+            ),
             'fields': (
-                'technology',
                 'live_link',
                 'backend_link',
                 'github_link',
+            )
+        }),
+        ('Technology', {
+            'fields': (
+                'technology',
             )
         }),
         ('Display Settings', {
