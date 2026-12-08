@@ -160,18 +160,50 @@ class CertificationAdmin(admin.ModelAdmin):
     search_fields = ('title',)
 
 
+# ---------- Project link fields: clear labels, wide boxes, example placeholders ----------
+PROJECT_LINK_FIELDS = {
+    'live_link': ('Frontend link (live website)', 'https://your-frontend.onrender.com'),
+    'backend_link': ('Backend link (API)', 'https://your-backend.onrender.com'),
+    'github_link': ('GitHub link', 'https://github.com/padmavathyprasannakumar/your-repo'),
+}
+
+
+class ProjectAdminForm(forms.ModelForm):
+    class Meta:
+        model = Project
+        fields = '__all__'
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for name, (label, placeholder) in PROJECT_LINK_FIELDS.items():
+            field = self.fields.get(name)
+            if field:
+                field.label = label
+                field.widget.attrs.update({
+                    'placeholder': placeholder,
+                    'style': 'width: 100%; max-width: 640px; padding: 8px 10px; font-size: 14px;',
+                    'autocomplete': 'off',
+                    'spellcheck': 'false',
+                })
+
+
 @admin.register(Project)
 class ProjectAdmin(admin.ModelAdmin):
+    form = ProjectAdminForm
     list_display = (
         'screenshot_preview',
         'title',
-        'technology',
+        'live_link',
+        'backend_link',
+        'github_link',
         'project_links',
         'is_latest',
         'order',
-        'created_at',
     )
-    list_editable = ('is_latest', 'order')
+    list_display_links = ('screenshot_preview', 'title')
+    # Paste frontend / backend / GitHub links for every project straight from the
+    # project list, then click "Save" once at the bottom.
+    list_editable = ('live_link', 'backend_link', 'github_link', 'is_latest', 'order')
     search_fields = ('title', 'technology', 'short_description')
     list_filter = ('is_latest', 'created_at')
     readonly_fields = ('screenshot_preview',)
