@@ -92,7 +92,7 @@
                 <div class="project-actions">
                     <a href="{% url 'project_detail' project.pk %}" class="main-btn small-btn">View Details</a>
                     {% if project.live_link %}
-                        <a href="{{ project.live_link }}" target="_blank" rel="noopener noreferrer" class="outline-btn small-btn">Live</a>
+                        <a href="{{ project.live_link }}" target="_blank" rel="noopener noreferrer" class="outline-btn small-btn js-live-link"{% if project.backend_link %} data-backend="{{ project.backend_link }}"{% endif %}>Live Demo</a>
                     {% endif %}
                     {% if project.backend_link %}
                         <a href="{{ project.backend_link }}" target="_blank" rel="noopener noreferrer" class="outline-btn small-btn">Backend</a>
