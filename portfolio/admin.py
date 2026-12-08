@@ -218,7 +218,7 @@ class ProjectAdmin(admin.ModelAdmin):
                 'screenshot_preview',
             )
         }),
-                ('Project Links', {
+        ('Project Links', {
             'description': (
                 'Paste the full links here (copy from Render / GitHub and press Ctrl+V). '
                 'Frontend link = the website people open. Backend link = your Render API '
@@ -255,7 +255,7 @@ class ProjectAdmin(admin.ModelAdmin):
             )
         return 'No screenshot'
 
-      def get_changelist_form(self, request, **kwargs):
+    def get_changelist_form(self, request, **kwargs):
         # Smaller boxes on the list page so all columns fit on screen
         widgets = {
             name: forms.URLInput(attrs={'placeholder': placeholder, 'size': 28, 'autocomplete': 'off'})
