@@ -255,7 +255,16 @@ class ProjectAdmin(admin.ModelAdmin):
             )
         return 'No screenshot'
 
-    @admin.display(description='Links')
+      def get_changelist_form(self, request, **kwargs):
+        # Smaller boxes on the list page so all columns fit on screen
+        widgets = {
+            name: forms.URLInput(attrs={'placeholder': placeholder, 'size': 28, 'autocomplete': 'off'})
+            for name, (label, placeholder) in PROJECT_LINK_FIELDS.items()
+        }
+        kwargs.setdefault('widgets', widgets)
+        return super().get_changelist_form(request, **kwargs)
+
+    @admin.display(description='Open')
     def project_links(self, obj):
         links = []
         if obj.live_link:
